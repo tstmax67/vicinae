@@ -1,0 +1,42 @@
+# Maintainer: your name <you@example.com>
+#
+# Builds the Vicinae source tree this file lives in (no tarball download), so the
+# package always contains exactly what is checked out.
+#
+# Prefer ./build.sh, which also computes the version. Running makepkg by hand works too:
+#   cd packaging/arch && PKGVER=1.2.3 makepkg -s
+
+pkgname=vicinae-fork
+pkgver=${PKGVER:-0.0.0}
+pkgrel=1
+pkgdesc="Vicinae launcher (fork build)"
+arch=(x86_64)
+url="https://github.com/vicinaehq/vicinae"
+license=(GPL-3.0-or-later)
+depends=(
+  qt6-base qt6-svg qt6-declarative qt6-multimedia qtkeychain-qt6
+  layer-shell-qt syntax-highlighting libqalculate
+)
+makedepends=(
+  cmake ninja git nodejs npm extra-cmake-modules wayland-protocols
+  qt6-shadertools qt6-tools
+)
+provides=(vicinae)
+conflicts=(vicinae vicinae-git vicinae-bin)
+options=(!debug !lto)
+
+# repository root, two levels above this file unless overridden
+_src="${SRC_DIR:-$(realpath "$startdir/../..")}"
+
+build() {
+  cmake -S "$_src" -B "$srcdir/build" -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DUSE_SYSTEM_CMARK_GFM=OFF
+  cmake --build "$srcdir/build" --parallel "$(nproc)"
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+}

@@ -1,0 +1,44 @@
+name: Arch package
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write # needed to attach the package to a GitHub release on tags
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+
+    steps:
+      # git is needed before checkout so tags/history are available for versioning
+      - name: Install bootstrap tools
+        run: pacman -Syu --needed --noconfirm base-devel git sudo
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build package
+        run: packaging/arch/build.sh
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/*.pkg.tar.zst
+          archive: false # upload the raw .pkg.tar.zst instead of wrapping it in a zip
+          if-no-files-found: error
+
+      - name: Attach package to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.pkg.tar.zst
