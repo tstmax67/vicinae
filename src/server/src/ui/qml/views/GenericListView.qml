@@ -148,6 +148,73 @@ Item {
         return true;
     }
 
+    // First selectable index at or after `idx` when walking in `direction`, without wrapping.
+    function _selectableFrom(idx, direction) {
+        const found = root.listModel.nextSelectableIndex(idx - direction, direction);
+        if (found === idx - direction)
+            return -1;
+        return (direction > 0 ? found >= idx : found <= idx) ? found : -1;
+    }
+
+    function _selectEdge(direction) {
+        const target = direction > 0 ? root.listModel.nextSelectableIndex(listView.count, -1) : root.listModel.nextSelectableIndex(-1, 1);
+        if (target < 0 || target >= listView.count || target === listView.currentIndex)
+            return;
+        listView.currentIndex = target;
+        viewport.revealIndex(sectionScrollTarget(target, -1), ListView.Contain, target);
+    }
+
+    // Number of rows (headers included) that fit in the viewport.
+    // This is estimated from the average row height rather than probed with indexAt(), which
+    // fails (and used to make a page move a single row) when the view was just entered and is not
+    // laid out yet, or when the list is shorter than the viewport.
+    readonly property int _fallbackRowsPerPage: 10
+    function _rowsPerPage() {
+        const visible = listView.height - viewport.topInset - viewport.bottomInset;
+        if (listView.count <= 0 || visible <= 0 || listView.contentHeight <= 0)
+            return _fallbackRowsPerPage;
+        const averageRowHeight = listView.contentHeight / listView.count;
+        return Math.max(1, Math.floor(visible / averageRowHeight));
+    }
+
+    // Moves the selection by `fraction` of a page. Lands on the first/last item
+    // when there is not enough room left to move that far.
+    function _movePage(direction, fraction) {
+        if (listView.count <= 0 || !root.listModel)
+            return true;
+
+        const step = Math.max(1, Math.round(_rowsPerPage() * fraction));
+        const wanted = listView.currentIndex + direction * step;
+
+        if (wanted < 0 || wanted >= listView.count) {
+            _selectEdge(direction);
+            return true;
+        }
+
+        let next = _selectableFrom(wanted, direction);
+        if (next < 0)
+            next = _selectableFrom(wanted, -direction);
+        if (next < 0 || next === listView.currentIndex)
+            return true;
+
+        listView.currentIndex = next;
+        viewport.revealIndex(sectionScrollTarget(next, -1), ListView.Contain, next);
+        return true;
+    }
+
+    function moveHalfPageUp() {
+        return _movePage(-1, 0.5);
+    }
+    function moveHalfPageDown() {
+        return _movePage(1, 0.5);
+    }
+    function movePageUp() {
+        return _movePage(-1, 1);
+    }
+    function movePageDown() {
+        return _movePage(1, 1);
+    }
+
     function selectFirst() {
         listView.currentIndex = root.listModel.nextSelectableIndex(-1, 1);
     }

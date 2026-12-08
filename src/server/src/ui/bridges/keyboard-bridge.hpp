@@ -2,10 +2,12 @@
 #include "ui/qml-engine-scope.hpp"
 #include <QObject>
 #include <QVariantList>
+#include <array>
 #include "keyboard/keyboard.hpp"
 #include "config/config.hpp"
 #include "service-registry.hpp"
 #include "services/keybinding/keybinding-service.hpp"
+#include "internal/keyboard/keybind-manager.hpp"
 
 /**
  * Exposes the generic Keyboard::Shortcut conversions to QML so shortcut widgets don't have to
@@ -54,10 +56,28 @@ public:
                                               ServiceRegistry::instance()->config()->value().keybinding);
   }
 
+  /**
+   * Match a key press against the configurable list scrolling keybinds.
+   * Returns 0=none, 1=half page up, 2=half page down, 3=page up, 4=page down
+   */
+  Q_INVOKABLE int matchListScroll(int key, int modifiers) const {
+    const Keyboard::Shortcut pressed(static_cast<Qt::Key>(key), static_cast<Qt::KeyboardModifiers>(modifiers));
+    const auto *km = KeybindManager::instance();
+    static constexpr std::array<Keybind, 4> binds = {Keybind::ListHalfPageUp, Keybind::ListHalfPageDown,
+                                                     Keybind::ListPageUp, Keybind::ListPageDown};
+
+    for (size_t i = 0; i != binds.size(); ++i) {
+      if (const auto bound = km->resolve(binds[i]); bound.isValid() && bound.equals(pressed)) {
+        return static_cast<int>(i) + 1;
+      }
+    }
+    return 0;
+  }
+
   Q_INVOKABLE QString validate(int key, int modifiers) const {
     Keyboard::Shortcut const shortcut(static_cast<Qt::Key>(key),
                                       static_cast<Qt::KeyboardModifiers>(modifiers));
-    if (!shortcut.hasMods() && !shortcut.isFunctionKey()) return tr("Modifier required");
+    if (!shortcut.hasMods() && !shortcut.isFunctionKey() && !shortcut.isPageKey()) return tr("Modifier required");
     return {};
   }
 };

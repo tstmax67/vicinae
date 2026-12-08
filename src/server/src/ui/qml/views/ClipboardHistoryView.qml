@@ -22,6 +22,18 @@ Item {
     function moveSectionDown() {
         return listView.moveSectionDown();
     }
+    function moveHalfPageUp() {
+        return listView.moveHalfPageUp();
+    }
+    function moveHalfPageDown() {
+        return listView.moveHalfPageDown();
+    }
+    function movePageUp() {
+        return listView.movePageUp();
+    }
+    function movePageDown() {
+        return listView.movePageDown();
+    }
 
     ColumnLayout {
         anchors.fill: parent

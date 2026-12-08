@@ -29,6 +29,34 @@ static const std::unordered_map<Keybind, KeybindInfo> &keybindInfos() {
 		.icon = BuiltinIcon::Cog,
 		.dflt = Keyboard::Shortcut(Qt::Key_Comma, Qt::ControlModifier)
 	}},
+	{Keybind::ListHalfPageUp, KeybindInfo{
+		.id = "list.half-page-up",
+		.name = QCoreApplication::translate("keybind-manager", "Scroll half page up"),
+		.description = QCoreApplication::translate("keybind-manager", "Move the selection up by half a page in lists"),
+		.icon = BuiltinIcon::ArrowUp,
+		.dflt = Keyboard::Shortcut(Qt::Key_PageUp, Qt::ControlModifier)
+	}},
+	{Keybind::ListHalfPageDown, KeybindInfo{
+		.id = "list.half-page-down",
+		.name = QCoreApplication::translate("keybind-manager", "Scroll half page down"),
+		.description = QCoreApplication::translate("keybind-manager", "Move the selection down by half a page in lists"),
+		.icon = BuiltinIcon::ArrowDown,
+		.dflt = Keyboard::Shortcut(Qt::Key_PageDown, Qt::ControlModifier)
+	}},
+	{Keybind::ListPageUp, KeybindInfo{
+		.id = "list.page-up",
+		.name = QCoreApplication::translate("keybind-manager", "Scroll page up"),
+		.description = QCoreApplication::translate("keybind-manager", "Move the selection up by a full page in lists"),
+		.icon = BuiltinIcon::ArrowUp,
+		.dflt = Keyboard::Shortcut(Qt::Key_PageUp)
+	}},
+	{Keybind::ListPageDown, KeybindInfo{
+		.id = "list.page-down",
+		.name = QCoreApplication::translate("keybind-manager", "Scroll page down"),
+		.description = QCoreApplication::translate("keybind-manager", "Move the selection down by a full page in lists"),
+		.icon = BuiltinIcon::ArrowDown,
+		.dflt = Keyboard::Shortcut(Qt::Key_PageDown)
+	}},
 	{Keybind::OpenAction, KeybindInfo{
 		.id = "action.open",
 		.name = QCoreApplication::translate("keybind-manager", "Generic Open Action"),

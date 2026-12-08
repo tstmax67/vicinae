@@ -216,7 +216,30 @@ Item {
                     return true;
                 }
 
+                function _handleListScroll(event) {
+                    const scroll = Keyboard.matchListScroll(event.key, event.modifiers);
+                    if (scroll === 0)
+                        return false;
+
+                    const fn = ["moveHalfPageUp", "moveHalfPageDown", "movePageUp", "movePageDown"][scroll - 1];
+                    // qmllint disable missing-property
+                    if (!root.commandView || typeof root.commandView[fn] !== "function")
+                        return false;
+
+                    if (Launcher.compacted) {
+                        Launcher.expand();
+                        return true;
+                    }
+
+                    root.commandView[fn]();
+                    // qmllint enable missing-property
+                    return true;
+                }
+
                 function _handleNavigation(event) {
+                    if (_handleListScroll(event))
+                        return true;
+
                     const nav = Keyboard.matchNavigation(event.key, event.modifiers);
                     if (nav === 0)
                         return false;

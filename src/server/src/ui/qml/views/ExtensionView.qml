@@ -46,6 +46,34 @@ Item {
             // qmllint enable missing-property
             return moveDown();
     }
+    function moveHalfPageUp() {
+        // qmllint disable missing-property
+        if (contentLoader.item && typeof contentLoader.item.moveHalfPageUp === "function")
+            return contentLoader.item.moveHalfPageUp();
+        // qmllint enable missing-property
+        return false;
+    }
+    function moveHalfPageDown() {
+        // qmllint disable missing-property
+        if (contentLoader.item && typeof contentLoader.item.moveHalfPageDown === "function")
+            return contentLoader.item.moveHalfPageDown();
+        // qmllint enable missing-property
+        return false;
+    }
+    function movePageUp() {
+        // qmllint disable missing-property
+        if (contentLoader.item && typeof contentLoader.item.movePageUp === "function")
+            return contentLoader.item.movePageUp();
+        // qmllint enable missing-property
+        return false;
+    }
+    function movePageDown() {
+        // qmllint disable missing-property
+        if (contentLoader.item && typeof contentLoader.item.movePageDown === "function")
+            return contentLoader.item.movePageDown();
+        // qmllint enable missing-property
+        return false;
+    }
     function moveLeft() {
         // qmllint disable missing-property
         if (contentLoader.item && typeof contentLoader.item.moveLeft === "function") {
@@ -96,6 +124,18 @@ Item {
             }
             function moveSectionDown() {
                 return listView.moveSectionDown();
+            }
+            function moveHalfPageUp() {
+                return listView.moveHalfPageUp();
+            }
+            function moveHalfPageDown() {
+                return listView.moveHalfPageDown();
+            }
+            function movePageUp() {
+                return listView.movePageUp();
+            }
+            function movePageDown() {
+                return listView.movePageDown();
             }
 
             GenericListView {

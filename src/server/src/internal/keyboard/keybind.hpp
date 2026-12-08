@@ -6,6 +6,12 @@ enum class Keybind : uint8_t {
   OpenSearchAccessorySelector,
   OpenSettings,
 
+  // list navigation keybinds
+  ListHalfPageUp,
+  ListHalfPageDown,
+  ListPageUp,
+  ListPageDown,
+
   // common action keybinds
   OpenAction,
   CopyAction,

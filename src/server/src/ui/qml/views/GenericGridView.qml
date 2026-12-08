@@ -115,6 +115,32 @@ Item {
             cmdModel.navigateRight();
         return true;
     }
+    function _moveRows(direction, fraction) {
+        if (!cmdModel)
+            return true;
+        // before the view is laid out the height is 0, don't turn that into a single row move
+        const visibleRows = root.height > 0 && root.rowHeight > 0 ? Math.floor(root.height / root.rowHeight) : 6;
+        const rows = Math.max(1, Math.round(visibleRows * fraction));
+        for (let i = 0; i < rows; ++i) {
+            if (direction < 0)
+                cmdModel.navigateUp();
+            else
+                cmdModel.navigateDown();
+        }
+        return true;
+    }
+    function moveHalfPageUp() {
+        return _moveRows(-1, 0.5);
+    }
+    function moveHalfPageDown() {
+        return _moveRows(1, 0.5);
+    }
+    function movePageUp() {
+        return _moveRows(-1, 1);
+    }
+    function movePageDown() {
+        return _moveRows(1, 1);
+    }
     function moveSectionUp() {
         if (cmdModel)
             cmdModel.navigateSectionUp();
