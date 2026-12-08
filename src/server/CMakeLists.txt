@@ -627,6 +627,12 @@ set(SRCS
 	src/services/tray-host/dummy-tray-host.hpp
 	src/services/tray-host/tray-host.hpp
 	src/services/tray-host/tray-host.cpp
+
+	src/services/trash/abstract-trash.hpp
+	src/services/trash/qt-trash.hpp
+	src/services/trash/qt-trash.cpp
+	src/services/trash/trash.hpp
+	src/services/trash/trash.cpp
 	src/builtins/vicinae/search-tray-view-host.hpp
 	src/builtins/vicinae/search-tray-command.hpp
 
@@ -961,6 +967,8 @@ if (APPLE)
 		src/root-search/apple-shortcuts/apple-shortcut-root-provider.cpp
 		src/services/apple-shortcuts/apple-shortcuts.hpp
 		src/services/apple-shortcuts/apple-shortcuts.mm
+		src/services/trash/macos/macos-trash.hpp
+		src/services/trash/macos/macos-trash.mm
 		src/services/global-shortcuts/macos-global-shortcut-backend.hpp
 		src/services/global-shortcuts/macos-global-shortcut-backend.cpp
 		src/internal/keyboard/keyboard-macos.hpp
@@ -1016,6 +1024,7 @@ if (APPLE)
 		src/services/clipboard/macos/macos-clipboard-server.mm
 		src/root-search/macos-settings/macos-settings-root-provider.mm
 		src/services/apple-shortcuts/apple-shortcuts.mm
+		src/services/trash/macos/macos-trash.mm
 		src/services/files-service/macos/spotlight-file-indexer.mm
 		src/services/files-service/macos/spotlight-recent-files-provider.mm
 		src/services/tray/macos/tray-service-macos.mm
@@ -1100,6 +1109,8 @@ elseif (WIN32)
 		src/services/audio-control/windows/wasapi-audio-control.cpp
 		src/services/media-control/windows/windows-media-control.hpp
 		src/services/media-control/windows/windows-media-control.cpp
+		src/services/trash/windows/windows-trash.hpp
+		src/services/trash/windows/windows-trash.cpp
 		src/services/power-manager/windows/windows-power-manager.hpp
 		src/services/power-manager/windows/windows-power-manager.cpp
 		src/utils/win-chassis.hpp
@@ -1185,6 +1196,8 @@ if (UNIX AND NOT APPLE)
 		src/services/file-chooser/xdp-file-chooser/xdp-file-chooser.hpp
 		src/services/file-chooser/xdp-file-chooser/xdp-file-chooser.cpp
 		src/services/power-manager/systemd/systemd-power-manager.cpp
+		src/services/trash/xdg/xdg-trash.hpp
+		src/services/trash/xdg/xdg-trash.cpp
 		src/services/tray-host/sni/sni-types.hpp
 		src/services/tray-host/sni/sni-types.cpp
 		src/services/tray-host/sni/sni-tray-host.hpp
@@ -1836,6 +1849,7 @@ qt_add_translations(${TARGET}
 		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_es_ES.ts
 		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_fr.ts
 		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_it.ts
+		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_ja.ts
 		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_ko.ts
 		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_pl.ts
 		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_ru.ts
